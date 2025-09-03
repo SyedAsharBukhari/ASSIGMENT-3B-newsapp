@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+#githubfinder{
+    margin-bottom: 20px;
+    padding: 10px;
+}    
+#handlebtn{
+    padding: 10px;
+}
+#main{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}    
+.parents{
+width: 300px;
+background-color: rgb(245, 245, 245);
+overflow: hidden;
+border-radius: 10px;
+box-shadow: 1px 2px 10px gray;
+text-align: center;
+padding-bottom: 10px;
+}
+.parents img{
+width: 100%;
+object-fit: cover;
+background-size: cover;
+}
+</style>
+<body>
+
+
+
+
+
+<div id="main">
+
+</div>
+
+
+<script>
+
+
+  const searchdata = async () => {
+    try {
+        let res = await fetch(
+          `https://api.worldnewsapi.com/top-news?source-country=us&language=en&api-key=8d2cdb4e919743acb2e5a69fd9a2be09`
+        )
+        let response = await res.json();
+        console.log("respnse ====", response.top_news[0].news);
+        return response?.top_news[0]?.news;
+    } catch (error) {
+        console.log(error)
+    }
+  }
+
+
+
+searchdata().then((result) => {
+         result.forEach((ele) => {
+        let main = document.createElement("div");
+        main.classList.add("parents")
+        main.innerHTML = `<img src=${ele?.image} width={100%}/><br/><h1>${ele?.title}</h1><p>${ele?.author}</p>`;
+        main2.appendChild(main);
+    })
+}
+)
+
+
+
+</script>
+</body>
+</html>
